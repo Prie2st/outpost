@@ -221,8 +221,6 @@ function TokenCA() {
         <h2>$OUTPOST token · contract address</h2>
         <p>
           <a href={`https://pump.fun/coin/${TOKEN_CA}`} target="_blank" rel="noreferrer">View on pump.fun</a>
-          {" · "}
-          <Link href={`/token?mint=${TOKEN_CA}`}>Check it on Outpost</Link>
         </p>
       </div>
       <div className="footer-ca-row">
