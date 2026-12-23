@@ -149,7 +149,6 @@ export function SiteFooter() {
             <a href={`https://t.me/${BOT}`} target="_blank" rel="noreferrer" className="footer-bot">
               <TelegramIcon /> Open in Telegram
             </a>
-            <TokenCA />
           </div>
           <nav aria-label="Wallet tools">
             <h2>Wallet tools</h2>
@@ -172,6 +171,7 @@ export function SiteFooter() {
             </svg>
           </a>
         </div>
+        <TokenCA />
         <SignalArt />
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} Outpost</p>
@@ -186,29 +186,51 @@ export function SiteFooter() {
 /** The community token's mint address (pump.fun). */
 export const TOKEN_CA = "EbtrCxYmmcDQyWqn3ZkHeKWSZWUsYqmkN3FCCRQSpump";
 
-function TokenCA() {
+function useCopyCA() {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
+    let ok = false;
     try {
       await navigator.clipboard.writeText(TOKEN_CA);
+      ok = true;
+    } catch {
+      // Some in-app browsers block the clipboard API: fall back to a hidden text field.
+      const t = document.createElement("textarea");
+      t.value = TOKEN_CA;
+      t.setAttribute("readonly", "");
+      t.style.position = "fixed";
+      t.style.opacity = "0";
+      document.body.appendChild(t);
+      t.select();
+      try { ok = document.execCommand("copy"); } catch { /* the address is still selectable */ }
+      t.remove();
+    }
+    if (ok) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
-    } catch { /* clipboard blocked: the address is still selectable */ }
+    }
   };
+  return { copied, copy };
+}
+
+function TokenCA() {
+  const { copied, copy } = useCopyCA();
   return (
     <div className="footer-ca">
-      <h2>$OUTPOST token</h2>
+      <div className="footer-ca-head">
+        <h2>$OUTPOST token · contract address</h2>
+        <p>
+          <a href={`https://pump.fun/coin/${TOKEN_CA}`} target="_blank" rel="noreferrer">View on pump.fun</a>
+          {" · "}
+          <Link href={`/token?mint=${TOKEN_CA}`}>Check it on Outpost</Link>
+        </p>
+      </div>
       <div className="footer-ca-row">
-        <code title={TOKEN_CA}>{TOKEN_CA.slice(0, 6)}…{TOKEN_CA.slice(-6)}</code>
+        <code>{TOKEN_CA}</code>
         <button type="button" onClick={copy} aria-label="Copy the token contract address">
-          {copied ? "Copied" : "Copy CA"}
+          {copied ? "Copied ✓" : "Copy CA"}
         </button>
       </div>
-      <p>
-        <a href={`https://pump.fun/coin/${TOKEN_CA}`} target="_blank" rel="noreferrer">pump.fun</a>
-        {" · "}
-        <Link href={`/token?mint=${TOKEN_CA}`}>Check it on Outpost</Link>
-      </p>
     </div>
   );
 }
