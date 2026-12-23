@@ -434,6 +434,29 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .footer-bot { gap: 9px; background: #fff; color: #141311; padding: 13px 21px; font-weight: 530; }
 .to-top { width: 48px; height: 48px; border: 1px solid #595854; }
+.footer-ca { margin-top: 28px; }
+.footer-ca h2 { margin-top: 0; }
+.footer-ca-row { display: flex; align-items: center; gap: 8px; }
+.footer-ca code {
+  font: 500 13px/1 var(--font-mono);
+  color: #fff;
+  background: #161513;
+  border: 1px solid #33322f;
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+.footer-ca button {
+  font: 500 13px/1 inherit;
+  color: #141311;
+  background: #fff;
+  border-radius: 8px;
+  padding: 9px 12px;
+  cursor: pointer;
+  transition: background .2s;
+}
+.footer-ca button:hover { background: #ffa600; }
+.footer-about .footer-ca p { font-size: 14px; margin: 10px 0 0; }
+.footer-ca p a:hover { color: #ffa600; }
 .footer-top nav a:hover, .footer-bottom a:hover { color: #ffa600; }
 .footer-bot:hover, .to-top:hover { background: #ffa600; color: #111; border-color: transparent; }
 .site-footer a:focus-visible { outline-color: #ffa600; }

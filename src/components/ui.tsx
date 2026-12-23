@@ -149,6 +149,7 @@ export function SiteFooter() {
             <a href={`https://t.me/${BOT}`} target="_blank" rel="noreferrer" className="footer-bot">
               <TelegramIcon /> Open in Telegram
             </a>
+            <TokenCA />
           </div>
           <nav aria-label="Wallet tools">
             <h2>Wallet tools</h2>
@@ -179,6 +180,36 @@ export function SiteFooter() {
         </div>
       </div>
     </footer>
+  );
+}
+
+/** The community token's mint address (pump.fun). */
+export const TOKEN_CA = "EbtrCxYmmcDQyWqn3ZkHeKWSZWUsYqmkN3FCCRQSpump";
+
+function TokenCA() {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(TOKEN_CA);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch { /* clipboard blocked: the address is still selectable */ }
+  };
+  return (
+    <div className="footer-ca">
+      <h2>$OUTPOST token</h2>
+      <div className="footer-ca-row">
+        <code title={TOKEN_CA}>{TOKEN_CA.slice(0, 6)}…{TOKEN_CA.slice(-6)}</code>
+        <button type="button" onClick={copy} aria-label="Copy the token contract address">
+          {copied ? "Copied" : "Copy CA"}
+        </button>
+      </div>
+      <p>
+        <a href={`https://pump.fun/coin/${TOKEN_CA}`} target="_blank" rel="noreferrer">pump.fun</a>
+        {" · "}
+        <Link href={`/token?mint=${TOKEN_CA}`}>Check it on Outpost</Link>
+      </p>
+    </div>
   );
 }
 

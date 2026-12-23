@@ -6,6 +6,7 @@ Built for the [Long Tail hackathon](https://superteam.fun/earn/hackathon/long-ta
 
 - **Live app:** https://getoutpost.vercel.app
 - **Demo video:** https://youtu.be/mPJyXV8r4R8
+- **$OUTPOST token (community, pump.fun):** `EbtrCxYmmcDQyWqn3ZkHeKWSZWUsYqmkN3FCCRQSpump` · [pump.fun](https://pump.fun/coin/EbtrCxYmmcDQyWqn3ZkHeKWSZWUsYqmkN3FCCRQSpump) · [check it on Outpost](https://getoutpost.vercel.app/token?mint=EbtrCxYmmcDQyWqn3ZkHeKWSZWUsYqmkN3FCCRQSpump)
 
 ### Try the intelligence tools
 
