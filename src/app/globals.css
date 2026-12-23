@@ -439,26 +439,26 @@ h1, h2, h3 { text-wrap: balance; }
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   max-width: 100%;
-  margin: 0 auto 26px;
-  padding: 5px 5px 5px 14px;
+  margin: 0 auto 22px;
+  padding: 4px 4px 4px 12px;
   border: 1px solid #e4e1da;
   border-radius: 40px;
   background: #fff;
   box-shadow: 0 2px 10px rgb(0 0 0 / .05);
 }
-.hero-ca-name { font-weight: 650; font-size: 14px; color: #ff621b; }
-.hero-ca code { font: 500 13px/1 var(--font-mono); color: #37352f; min-width: 0; overflow-wrap: anywhere; }
+.hero-ca-name { font-weight: 650; font-size: 12px; color: #ff621b; }
+.hero-ca code { font: 500 11px/1 var(--font-mono); color: #37352f; min-width: 0; overflow-wrap: anywhere; }
 .hero-ca .ca-short { display: none; }
 .hero-ca button {
   flex-shrink: 0;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 600;
   color: #fff;
   background: #191815;
   border-radius: 30px;
-  padding: 8px 14px;
+  padding: 6px 11px;
   cursor: pointer;
   transition: background .2s;
 }
