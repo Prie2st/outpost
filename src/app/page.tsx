@@ -8,7 +8,7 @@ import { FeatureExplorer } from "@/components/feature-explorer";
 import "./explorer.css";
 import { SignalArt } from "@/components/signal-art";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LevelBadge, LEVEL, SiteFooter, SiteHeader, signedPct, shortAddr, Spinner, TokenIcon, usd } from "@/components/ui";
+import { HeroCA, LevelBadge, LEVEL, SiteFooter, SiteHeader, signedPct, shortAddr, Spinner, TokenIcon, usd } from "@/components/ui";
 import { SEVERITY_RANK, type Severity, type TokenRisk, type WalletScan } from "@/lib/types";
 import type { Connected } from "@/lib/wallet";
 
@@ -81,6 +81,7 @@ export default function ScanPage() {
           {compact ? <h1>Wallet scan<span>.</span></h1> : (
             <>
               <SignalArt index="terrain" />
+              <HeroCA />
               <h1>Know when<br />to get out<span>.</span></h1>
               <p className="intro">Spot risky Solana tokens, set Telegram alerts and see how much you could get back in USDC.</p>
             </>

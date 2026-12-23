@@ -213,6 +213,23 @@ function useCopyCA() {
   return { copied, copy };
 }
 
+/** Compact CA pill for the homepage hero. */
+export function HeroCA() {
+  const { copied, copy } = useCopyCA();
+  return (
+    <div className="hero-ca">
+      <a className="hero-ca-name" href={`https://pump.fun/coin/${TOKEN_CA}`} target="_blank" rel="noreferrer">$OUTPOST</a>
+      <code title={TOKEN_CA}>
+        <span className="ca-full">{TOKEN_CA}</span>
+        <span className="ca-short">{TOKEN_CA.slice(0, 6)}…{TOKEN_CA.slice(-6)}</span>
+      </code>
+      <button type="button" onClick={copy} aria-label="Copy the token contract address">
+        {copied ? "Copied ✓" : "Copy CA"}
+      </button>
+    </div>
+  );
+}
+
 function TokenCA() {
   const { copied, copy } = useCopyCA();
   return (
