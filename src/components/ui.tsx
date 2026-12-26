@@ -171,7 +171,7 @@ export function SiteFooter() {
             </svg>
           </a>
         </div>
-        <TokenCA />
+        {TOKEN_CA ? <TokenCA /> : null}
         <SignalArt />
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} Outpost</p>
@@ -183,8 +183,8 @@ export function SiteFooter() {
   );
 }
 
-/** The community token's mint address (pump.fun). */
-export const TOKEN_CA = "EbtrCxYmmcDQyWqn3ZkHeKWSZWUsYqmkN3FCCRQSpump";
+/** The official token's mint address (pump.fun). Empty hides the CA in the hero and footer. */
+export const TOKEN_CA: string = "";
 
 function useCopyCA() {
   const [copied, setCopied] = useState(false);
@@ -213,8 +213,12 @@ function useCopyCA() {
   return { copied, copy };
 }
 
-/** Compact CA pill for the homepage hero. */
+/** Compact CA pill for the homepage hero (hidden while TOKEN_CA is empty). */
 export function HeroCA() {
+  return TOKEN_CA ? <HeroCAPill /> : null;
+}
+
+function HeroCAPill() {
   const { copied, copy } = useCopyCA();
   return (
     <div className="hero-ca">
