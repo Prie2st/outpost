@@ -184,7 +184,7 @@ export function SiteFooter() {
 }
 
 /** The official token's mint address (pump.fun). Empty hides the CA in the hero and footer. */
-export const TOKEN_CA: string = "";
+export const TOKEN_CA: string = "8T2UgtEpGq9Pz7eurk2Xc3Wi9hSj35QBFm5zNhbgpump";
 
 function useCopyCA() {
   const [copied, setCopied] = useState(false);
@@ -239,7 +239,7 @@ function TokenCA() {
   return (
     <div className="footer-ca">
       <div className="footer-ca-head">
-        <h2>$OUTPOST token · contract address</h2>
+        <h2>Official $OUTPOST token · contract address</h2>
         <p>
           <a href={`https://pump.fun/coin/${TOKEN_CA}`} target="_blank" rel="noreferrer">View on pump.fun</a>
         </p>
