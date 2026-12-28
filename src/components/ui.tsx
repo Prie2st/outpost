@@ -184,7 +184,7 @@ export function SiteFooter() {
 }
 
 /** The official token's mint address (pump.fun). Empty hides the CA in the hero and footer. */
-export const TOKEN_CA: string = "8T2UgtEpGq9Pz7eurk2Xc3Wi9hSj35QBFm5zNhbgpump";
+export const TOKEN_CA: string = "";
 
 function useCopyCA() {
   const [copied, setCopied] = useState(false);

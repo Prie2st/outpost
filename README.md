@@ -4,7 +4,6 @@
 
 Built for the [Long Tail hackathon](https://superteam.fun/earn/hackathon/long-tail) (AI Agents track: an autonomous watcher that monitors, decides and acts).
 
-- **Official $OUTPOST token (pump.fun):** `8T2UgtEpGq9Pz7eurk2Xc3Wi9hSj35QBFm5zNhbgpump` · [pump.fun](https://pump.fun/coin/8T2UgtEpGq9Pz7eurk2Xc3Wi9hSj35QBFm5zNhbgpump)
 - **Live app:** https://getoutpost.vercel.app
 - **Demo video:** https://youtu.be/mPJyXV8r4R8
 
